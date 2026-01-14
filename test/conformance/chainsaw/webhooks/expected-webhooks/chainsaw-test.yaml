@@ -1,0 +1,12 @@
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: expected-webhooks
+spec:
+  concurrent: true
+  namespace: default
+  steps:
+  - name: step-01
+    try:
+    - assert:
+        file: webhooks.yaml
